@@ -17,7 +17,7 @@
 
 <p>FarSights is an app to see, save and reach places in the mountains. This policy explains what data it uses, why, and who it is shared with.</p>
 
-<p class="summary"><strong>In short:</strong> FarSights has no accounts, no servers of its own and no ads. Your places and tracks stay on your phone. To work, the app queries map, terrain and peak services, and some of those requests reveal the area where you are. It sends anonymous crash reports and, only if you agree, anonymous usage statistics.</p>
+<p class="summary"><strong>In short:</strong> FarSights has no accounts and no ads. Your places and tracks stay on your phone. Your position is only sent to other people if you create a live group or join one: it is encrypted, only the group can read it, and it stops being sent when you pause, leave or the group ends. To work, the app queries map, terrain and peak services, and some of those requests reveal the area where you are. It sends anonymous crash reports and, only if you agree, anonymous usage statistics.</p>
 
 <h2>Controller</h2>
 <p>The data controller is the developer of FarSights. Contact: <a href="mailto:madelatosoftware@gmail.com">madelatosoftware@gmail.com</a>.</p>
@@ -28,30 +28,44 @@
 <li><strong>Settings</strong>: language, map layers, horizon, route and Compass preferences.</li>
 <li><strong>Downloads in the app's cache.</strong> So it does not download them again, the app keeps in the phone's cache what it downloaded for the maps and the Compass (terrain tiles, buildings, rivers and lakes, and built-up areas), together with the area they belong to. The system may clear that cache when it needs to, and it goes away when you uninstall the app.</li>
 <li><strong>Ski resorts and ski sessions.</strong> The resorts you open, and the nearby ones whose runs are drawn in the AR view, are kept on the phone so you can see them offline; you can delete them from the resort list. The descents, lifts and runs of a ski session are worked out on the phone and stored with its track, without sending them anywhere. The image of a session only leaves the phone if you tap "Share", and only to the app you choose.</li>
-<li><strong>Android backup.</strong> If Google account backup is on, Android may include your places, tracks, recordings and settings in it (encrypted, in your account) so they come back on a new phone. Offline areas are not backed up. The backup is made by the system, not by FarSights, and you can turn it off in Android settings.</li>
+<li><strong>Android backup.</strong> If Google account backup is on, Android may include your places, tracks, recordings and settings in it (encrypted, in your account) so they come back on a new phone. It may also include the name you use in live groups and, if you are in one, its keys, which stop working when the group ends. Other people's positions are not part of the backup, and neither are offline areas. The backup is made by the system, not by FarSights, and you can turn it off in Android settings.</li>
 <li><strong>If you uninstall the app</strong>, everything is deleted from the phone.</li>
 </ul>
 
 <h2>Location</h2>
 <ul>
 <li>The app uses your location to work out the distance and direction to your places, draw the horizon from where you stand, guide you and record routes.</li>
-<li><strong>With the screen off</strong> (Android only): only while you record or follow a route that you started with the app open, through a foreground service. Android shows an ongoing notification meanwhile. The app does not ask for the "all the time" location permission.</li>
-<li>FarSights has no servers of its own, so your location is not stored outside your phone. But to work, the app requests data from the external services in the table below, and some of those requests reveal where you are:
+<li><strong>With the screen off</strong> (Android only): only while you record or follow a route, or while you share your position with a live group. You always start it yourself with the app open, and it works through a foreground service. Android shows an ongoing notification meanwhile. The app does not ask for the "all the time" location permission.</li>
+<li>Your location is not stored outside your phone, except for your latest position, encrypted, while you are in a live group (see <a href="#live-group">"Live group"</a>). But to work, the app requests data from the external services in the table below, and some of those requests reveal where you are:
   <ul>
   <li><strong>Horizon:</strong> when you open it, the app requests from GitHub Pages the peak files for the 1° grid squares (about 100 km) around your position; those requests do not carry your coordinates, only which squares are requested. Outside the areas those files cover, or if they fail, it sends the coordinates of your position to OpenStreetMap (Overpass servers). The result is kept on the phone for 30 days, so it is not repeated every time.</li>
   <li><strong>Compass:</strong> while it is open, the app draws on the terrain model the rivers, lakes and reservoirs, nearby buildings (models of 1 km or less) and built-up areas further away. In Spain, Portugal, Andorra and the Canary Islands it first requests them from GitHub Pages, which does not receive your coordinates, only which grid squares are requested (0.1° or 0.25° across, about 10 or 25 km, for rivers and built-up areas). Outside those areas, or if they fail, it sends OpenStreetMap (Overpass servers) the centre of the model, which is your position rounded to about 11 m, and a radius slightly larger than the model's. It asks again when you move a part of the radius away. What arrives is kept on the phone for 30 days. The sun and moon of the astrolabe are computed on the phone, without sending anything.</li>
   <li><strong>Buildings</strong> (horizon layer and Compass terrain model): in Spain, Portugal, Andorra and the Canary Islands, the app first requests them from GitHub Pages, which serves the public files of the <a href="https://github.com/robertomdlt/farsights-datos">farsights-datos</a> repository: at most 4 grid squares of 0.05° (about 5 km across) around your position. Those requests do not carry your coordinates, only which squares are requested, which roughly reveals the area you are in. Outside those areas, or if they fail, buildings are requested from OpenStreetMap (Overpass servers) as described above.</li>
   <li><strong>Huts, springs and parking on the Map</strong> (optional): if you turn on that layer, the app requests from GitHub Pages the hut and spring files for the 1° grid squares (about 100 km) touching the area of about 45 km around the map centre, rounded to 1 km, and the parking files for the 0.25° squares (about 25 km) touching the area of about 10 km; those requests do not carry coordinates, only which squares are requested. If those files are missing or fail, it sends OpenStreetMap (Overpass servers) the map centre, rounded to 1 km, and a radius of about 45 km (10 km for parking). When you download an offline area, it also asks for those of that area. What arrives is kept on the phone for 30 days.</li>
   <li><strong>Ski resorts:</strong> when you open the list or turn on its layer in the Map, the app requests from GitHub Pages the list of resorts, and then the runs, lifts and terrain of the one you open. The list is sorted by distance on the phone, without sending your position. The AR view also requests the list when there are mountains nearby and, to draw the runs, the file of the resorts within about 10 km of the place you are looking from (three at most). The "Runs" layer turns itself on if you are inside a resort in season, and you can turn it off in "Layers": when it is off, no resort is downloaded. If you record a ski session, the resort is also recognised on the phone and only its file is requested. GitHub can thus know which resorts you look at, which ones are near you or where you skied, but not your exact position or your route.</li>
-  <li><strong>Terrain and maps:</strong> the app downloads the grid squares ("tiles") of the area where you are or that you are looking at, which reveals that area approximately (a few kilometres).</li>
+  <li><strong>Terrain and maps:</strong> the app downloads the grid squares ("tiles") of the area where you are or that you are looking at, which reveals that area approximately (a few kilometres). If you are in a live group, also those of the area where each person is, to know at what height to draw them in the AR view.</li>
   </ul>
   These requests carry nothing that identifies you; only, like any internet connection, your phone's IP address.</li>
 <li><strong>My position for emergencies:</strong> shows your coordinates on screen. They only leave the phone if you tap "Share", and only to the app you choose.</li>
 </ul>
 
+<h2 id="live-group">Live group (optional, from version 1.1.61)</h2>
+<p>A live group lets several people see on the map where each of them is. It only works if you create a group or agree to join one, and the app always asks you before it starts.</p>
+<ul>
+<li><strong>What is sent:</strong> the name you type (it can be a nickname) and your position: coordinates, altitude, accuracy, speed and how many seconds ago it was taken. About once a minute, also with the screen off. Android shows an ongoing notification meanwhile.</li>
+<li><strong>Who sees it:</strong> everyone in the group, and nobody else. There are no hidden members. Anyone who has the invitation link can join the group, so only send it to people you want to be seen by.</li>
+<li><strong>It is end-to-end encrypted.</strong> The key travels in the invitation link and does not reach our server, which passes the data on without being able to read the names or the positions.</li>
+<li><strong>What the server stores:</strong> for each person, only their latest encrypted message, a random identifier and the times (when it arrived and until when they agreed to share). It keeps no history of where you have been.</li>
+<li><strong>When it is deleted:</strong> when you leave, when you are removed, when the group is closed or when the time you agreed to arrives. A group lasts 3 days at most; it can be extended, but the app asks you whether you want to go on. If you leave with no coverage, you stop sharing at once, and what is on the server is deleted when the connection is back or, at the latest, when the group ends.</li>
+<li><strong>Pausing:</strong> you stop sending your position and the last one is deleted from the server. The group sees your name and that you are paused.</li>
+<li><strong>Where the server is:</strong> it is ours and is hosted by Cloudflare, which stores this data in the European Union. Cloudflare allows the contents of the server to be restored from up to 30 days back; that would only give encrypted data, which we cannot read without the group's link.</li>
+<li><strong>On your phone,</strong> the app stores the name you use in groups and, while you are in one, its keys and the last known position of each person, so you can see it if you lose coverage. The keys and the positions are deleted when you leave.</li>
+<li><strong>What others see is out of FarSights' hands:</strong> someone in the group can take a screenshot.</li>
+</ul>
+
 <h2>Camera and sensors</h2>
 <ul>
-<li>The camera is only used in the horizon's camera mode, to overlay the landscape. <strong>No photos or video are recorded or saved.</strong></li>
+<li>The camera is only used in the horizon's camera mode, to overlay the landscape. <strong>No video is recorded and no photos are saved to your gallery.</strong> When you tap "Line up with the mountains", the app takes a temporary photo, with no location data, which is deleted when you go back to the camera. It only leaves your phone if you tap "Share", to the app you choose; that copy is deleted the next time you share a photo. The people in your live group do not appear in it.</li>
 <li>The compass and motion sensors are used to know where the phone is pointing. Their data never leaves the phone.</li>
 </ul>
 
@@ -59,10 +73,10 @@
 <table>
 <thead><tr><th>Permission</th><th>What for</th></tr></thead>
 <tbody>
-<tr><td>Location (precise and approximate)</td><td>Distance and direction to your places, horizon from where you are, guidance and recording</td></tr>
-<tr><td>Location foreground service (Android)</td><td>Keep recording or guiding with the screen off, only during a session you start</td></tr>
-<tr><td>Notifications (Android 13 or later)</td><td>The ongoing notification of that session. If you deny it, the session still works</td></tr>
-<tr><td>Camera</td><td>Horizon camera mode, without recording or saving images</td></tr>
+<tr><td>Location (precise and approximate)</td><td>Distance and direction to your places, horizon from where you are, guidance, recording and, if you are in one, the live group</td></tr>
+<tr><td>Location foreground service (Android)</td><td>Keep recording, guiding or sharing your position with your group with the screen off, only while what you started lasts</td></tr>
+<tr><td>Notifications (Android 13 or later)</td><td>The ongoing notification of that session or of the group. If you deny it, they still work</td></tr>
+<tr><td>Camera</td><td>Horizon camera mode, without recording video or saving photos to your gallery</td></tr>
 </tbody>
 </table>
 <p>The app does not ask for access to your photos, files, contacts or microphone. FarSights sends no push notifications or ads.</p>
@@ -76,7 +90,7 @@
 <h2>Crash reports (Sentry)</h2>
 <ul>
 <li>If the app fails, it sends an error report to Sentry (Functional Software, Inc.), hosted in the European Union, so it can be fixed.</li>
-<li>The report includes the error, the screen where it happened, the phone model and the system and app versions. <strong>Before sending it, the app removes coordinates, file paths and other personal data.</strong> It does not include your places or tracks.</li>
+<li>The report includes the error, the screen where it happened, the phone model and the system and app versions. <strong>Before sending it, the app removes coordinates, file paths and other personal data.</strong> It does not include your places or tracks. Nor any names, positions or links from live groups.</li>
 <li>A report is also sent if, during a route, the phone stops giving positions to the app: how long it lasted, how many arrived late and how many were discarded. Never where you were.</li>
 <li>Sentry receives the connection's IP address, like any server. FarSights does not use it to identify you.</li>
 </ul>
@@ -85,7 +99,7 @@
 <ul>
 <li><strong>Only if you agree</strong> in the notice shown the first time you open the app. You can change it at any time in the menu → "Usage statistics".</li>
 <li>Anonymous events are sent: screens opened, features used (for example "track imported" or "area downloaded") and app open and close. They carry a random installation identifier, the phone maker and model, the system and app versions, the language and the time zone.</li>
-<li><strong>They do not include your location or the names of your places.</strong> No person profile is created and no sessions or screens are recorded. The app asks PostHog not to use your IP to work out where you are.</li>
+<li><strong>They do not include your location or the names of your places.</strong> For live groups, only their use is counted; for example, that one was created, how long it lasts, that someone joined, paused or left and, when it is closed, how many people were in it. Never names, positions or the link. No person profile is created and no sessions or screens are recorded. The app asks PostHog not to use your IP to work out where you are.</li>
 <li>They are received by PostHog, Inc. on its servers in the <strong>United States</strong>. This is an international transfer outside the European Economic Area, covered by the European Commission's standard contractual clauses included in PostHog's data processing agreement.</li>
 </ul>
 
@@ -111,6 +125,7 @@
 <tr><td>GitHub Pages, ski resorts (from version 1.1.59)</td><td>The list of resorts (also when you open the AR view with mountains nearby) and, for the one you open, the one where you recorded a ski session or those within about 10 km when you see their runs in the AR view (three at most), their runs, lifts and terrain; also the images of the resorts you scroll past in the list and of the one you tap on the Map</td><td>Which resort you open, where you skied or which ones are near you when you see their runs in the AR view, and which images you request (with the list sorted by distance, the ones closest to you first); never your position or your route</td></tr>
 <tr><td>Ferrocarrils de la Generalitat de Catalunya (<code>dadesobertes.fgc.cat</code>; from version 1.1.59)</td><td>Whether the six ski resorts it runs are open, and their snow</td><td>Only that it is queried: all six are always requested at once, without saying which one you are looking at</td></tr>
 <tr><td>OpenStreetMap, Nominatim</td><td>Search peaks by name</td><td>The text you search and the map area, only when you tap "Search OpenStreetMap"</td></tr>
+<tr><td>Cloudflare (Cloudflare, Inc.), which hosts our group server (from version 1.1.61)</td><td>Passing the positions between the people in a live group, and the page that opens with the invitation link. Only if you use a group</td><td>Encrypted data that neither Cloudflare nor we can read, random identifiers, times and the IP address, which our server only uses to stop abuse and does not store. Group data is stored in the European Union; identifiers and technical connection data may pass through servers elsewhere, covered by the standard contractual clauses and the EU-U.S. Data Privacy Framework</td></tr>
 </tbody>
 </table>
 <p><strong>Hunting areas (optional, off by default).</strong> If you turn on the "Hunting areas" layer in the Map, the app requests the images of the hunting grounds in the area you are viewing from the public servers of the Spanish regions in that area (sometimes also the neighbouring ones): Junta de Andalucía, Gobierno de Aragón, Principado de Asturias, Junta de Castilla y León, Generalitat de Catalunya, Comunidad de Madrid, Generalitat Valenciana, Junta de Extremadura, Gobierno de Navarra, Gobierno de La Rioja and Diputación Foral de Álava. When you tap a point on the map with the layer on, the app sends that point's coordinates to that region's server to find out which hunting ground is there; if the point is near a regional border, it may be sent to the servers of both regions. If you turn on the "Hunting ground alert" in an outing's settings, when you start recording or following a route the app asks those same servers for the hunting-ground boundaries within a circle of about 15 km around your position (and again if you leave that circle); with them it checks on the phone, without sending anything else, whether you are inside a hunting ground. When you download an area with the "Hunting grounds" box ticked, the app requests the hunting-ground images and boundaries for that area. No other data of yours is sent, except the IP address and, for image downloads and the Catalonia service, the app identifier ("FarSights/1.0").</p>
@@ -118,16 +133,18 @@
 <h2>Legal basis and retention</h2>
 <ul>
 <li><strong>App features and external services:</strong> necessary to provide what you ask for (maps, terrain, peaks).</li>
+<li><strong>Live group:</strong> necessary to provide what you ask for when you create a group or join one. You can stop at any time. The data is deleted when you leave or the group ends; Cloudflare may keep encrypted copies for up to 30 more days.</li>
 <li><strong>Crash reports:</strong> legitimate interest in the app working without failures. They are anonymous and deleted automatically when Sentry's retention period ends.</li>
 <li><strong>Usage statistics:</strong> your consent, which you can withdraw at any time in the app. They are deleted automatically when PostHog's retention period ends.</li>
 </ul>
 
 <h2>Your rights</h2>
-<p>Your places, tracks and settings are only on your phone: you can delete them in the app or by uninstalling it. For crash reports and statistics you can request access, deletion or objection by writing to <a href="mailto:madelatosoftware@gmail.com">madelatosoftware@gmail.com</a>; since they are anonymous, we may need details of your phone (model and approximate date) to find them. You can also complain to your data protection authority; in Spain, the Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
+<p>Your places, tracks and settings are only on your phone: you can delete them in the app or by uninstalling it. If you are in a live group, your name and latest position are also on our server, encrypted: they are deleted when you leave the group. For crash reports and statistics you can request access, deletion or objection by writing to <a href="mailto:madelatosoftware@gmail.com">madelatosoftware@gmail.com</a>; since they are anonymous, we may need details of your phone (model and approximate date) to find them. You can also complain to your data protection authority; in Spain, the Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
 
 <h2 id="delete-data">How to delete your FarSights data</h2>
 <ul>
 <li><strong>Data on your phone</strong> (places, categories, tracks, recordings, offline areas and settings): delete it in the app itself, or uninstall FarSights to delete everything. If Android backup was on, delete it in your Google account's backup settings.</li>
+<li><strong>Live group:</strong> tap "Leave the group" and your name and position are deleted from the server. If you have lost your phone or uninstalled the app, they are deleted on their own at the time you agreed to, 3 days later at most. We cannot look them up by your name, because they are encrypted.</li>
 <li><strong>Usage statistics:</strong> turn them off in the app (menu → "Usage statistics") so no more are sent.</li>
 <li><strong>Crash reports and statistics already sent:</strong> write to <a href="mailto:madelatosoftware@gmail.com?subject=FarSights%3A%20delete%20my%20data">madelatosoftware@gmail.com</a> with the subject "FarSights: delete my data", giving your phone model and the approximate date you used the app. We will find and delete them within 30 days at most. Since they are anonymous, without those details it may not be possible to find them; in any case they are deleted automatically when Sentry's and PostHog's retention periods end.</li>
 </ul>

@@ -17,7 +17,7 @@
 
 <p>FarSights es una app para ver, guardar y llegar a lugares de montaña. Esta política explica qué datos usa, para qué y con quién se comparten.</p>
 
-<p class="summary"><strong>En resumen:</strong> FarSights no tiene cuentas, ni servidores propios, ni publicidad. Tus lugares y tracks se quedan en tu móvil. Para funcionar, la app consulta servicios de mapas, relieve y cumbres, y algunas consultas indican la zona donde estás. Envía informes de errores anónimos y, solo si lo aceptas, estadísticas de uso anónimas.</p>
+<p class="summary"><strong>En resumen:</strong> FarSights no tiene cuentas ni publicidad. Tus lugares y tracks se quedan en tu móvil. Tu posición solo se envía a otras personas si creas un grupo en vivo o te unes a uno: va cifrada, solo la puede leer el grupo, y deja de enviarse cuando lo pausas, sales o el grupo termina. Para funcionar, la app consulta servicios de mapas, relieve y cumbres, y algunas consultas indican la zona donde estás. Envía informes de errores anónimos y, solo si lo aceptas, estadísticas de uso anónimas.</p>
 
 <h2>Responsable</h2>
 <p>El responsable de los datos es el desarrollador de FarSights. Contacto: <a href="mailto:madelatosoftware@gmail.com">madelatosoftware@gmail.com</a>.</p>
@@ -28,30 +28,44 @@
 <li><strong>Ajustes</strong>: idioma, capas del mapa y preferencias del horizonte, de las rutas y de la Brújula.</li>
 <li><strong>Descargas en la caché de la app.</strong> Para no volver a descargarlo, la app guarda en la caché del móvil lo que ha descargado para los mapas y la Brújula (teselas del relieve, edificios, ríos y lagos, y zonas urbanizadas), junto con la zona a la que pertenece. El sistema puede vaciar esa caché cuando lo necesite, y al desinstalar la app desaparece con ella.</li>
 <li><strong>Estaciones y sesiones de esquí.</strong> Las estaciones que abres, y las cercanas cuyas pistas pinta la Vista AR, se guardan en el móvil para verlas sin conexión; puedes borrarlas desde la lista de estaciones. Las bajadas, los remontes y las pistas de una sesión de esquí se calculan en el móvil y se guardan con su track, sin enviarlos a ningún sitio. La imagen de una sesión solo sale del móvil si pulsas «Compartir», y solo hacia la app que tú elijas.</li>
-<li><strong>Copia de seguridad de Android.</strong> Si tienes activada la copia de seguridad de tu cuenta de Google, Android puede incluir en ella tus lugares, tracks, grabaciones y ajustes (cifrados y en tu cuenta), para recuperarlos en un móvil nuevo. Las zonas sin conexión no entran en la copia. Esa copia la hace el sistema, no FarSights, y puedes desactivarla en los ajustes de Android.</li>
+<li><strong>Copia de seguridad de Android.</strong> Si tienes activada la copia de seguridad de tu cuenta de Google, Android puede incluir en ella tus lugares, tracks, grabaciones y ajustes (cifrados y en tu cuenta), para recuperarlos en un móvil nuevo. También puede incluir el nombre que usas en los grupos en vivo y, si estás en uno, sus claves, que dejan de servir cuando el grupo termina. Las posiciones de las demás personas no entran en la copia. Las zonas sin conexión tampoco. Esa copia la hace el sistema, no FarSights, y puedes desactivarla en los ajustes de Android.</li>
 <li><strong>Si desinstalas la app</strong>, todo se borra del móvil.</li>
 </ul>
 
 <h2>Ubicación</h2>
 <ul>
 <li>La app usa tu ubicación para calcular la distancia y la dirección a tus lugares, dibujar el horizonte desde donde estás, guiarte y grabar rutas.</li>
-<li><strong>Con la pantalla apagada</strong> (solo Android): únicamente mientras grabas o sigues una ruta que tú has iniciado con la app abierta, mediante un servicio en primer plano. Android muestra una notificación fija mientras tanto. La app no pide el permiso de ubicación «todo el tiempo».</li>
-<li>FarSights no tiene servidores propios: tu ubicación no se guarda fuera de tu móvil. Pero para funcionar, la app pide datos a los servicios externos de la tabla de más abajo, y algunas de esas peticiones dicen dónde estás:
+<li><strong>Con la pantalla apagada</strong> (solo Android): únicamente mientras grabas o sigues una ruta, o mientras compartes tu posición con un grupo en vivo. Siempre lo has iniciado tú con la app abierta, y funciona mediante un servicio en primer plano. Android muestra una notificación fija mientras tanto. La app no pide el permiso de ubicación «todo el tiempo».</li>
+<li>Tu ubicación no se guarda fuera de tu móvil, salvo la última posición, cifrada, mientras estás en un grupo en vivo (ver <a href="#grupo-en-vivo">«Grupo en vivo»</a>). Pero para funcionar, la app pide datos a los servicios externos de la tabla de más abajo, y algunas de esas peticiones dicen dónde estás:
   <ul>
   <li><strong>Horizonte:</strong> al abrirlo, la app pide a GitHub Pages los ficheros de cumbres de las cuadrículas de 1° (unos 100 km) que rodean tu posición; esos ficheros no llevan tus coordenadas, solo dicen qué cuadrículas se piden. Fuera de las zonas que cubren esos ficheros, o si fallan, envía las coordenadas de tu posición a OpenStreetMap (servidores Overpass). El resultado se guarda en el móvil durante 30 días, así que no se repite cada vez.</li>
   <li><strong>Brújula:</strong> mientras está abierta, la app dibuja en la maqueta los ríos, lagos y embalses, los edificios cercanos (maqueta de 1 km o menos) y las zonas urbanizadas de más lejos. En España, Portugal, Andorra y Canarias los pide primero a GitHub Pages, que no recibe tus coordenadas, solo qué cuadrículas se piden (de 0,1° o 0,25° de lado, unos 10 o 25 km, para los ríos y las zonas urbanizadas). Fuera de esas zonas, o si fallan, envía a OpenStreetMap (servidores Overpass) el centro de la maqueta, que es tu posición redondeada a unos 11 m, y un radio algo mayor que el de la maqueta. Lo vuelve a pedir cuando te alejas una parte del radio. Lo que llega se guarda en el móvil durante 30 días. El sol y la luna del astrolabio se calculan en el móvil, sin enviar nada.</li>
   <li><strong>Edificios</strong> (capa del horizonte y maqueta de la Brújula): en España, Portugal, Andorra y Canarias, la app los pide primero a GitHub Pages, que sirve los ficheros públicos del repositorio <a href="https://github.com/robertomdlt/farsights-datos">farsights-datos</a>: como mucho 4 cuadrículas de 0,05° (unos 5 km de lado) alrededor de tu posición. Esas peticiones no llevan tus coordenadas, solo qué cuadrículas se piden, lo que revela de forma aproximada la zona en la que estás. Fuera de esas zonas, o si fallan, los edificios se piden a OpenStreetMap (servidores Overpass) como se indica arriba.</li>
   <li><strong>Refugios, fuentes y aparcamientos del Mapa</strong> (opcional): si activas esa capa, la app pide a GitHub Pages los ficheros de refugios y fuentes de las cuadrículas de 1° (unos 100 km) que tocan la zona de unos 45 km alrededor del centro del mapa, redondeado a 1 km, y los de aparcamientos de las cuadrículas de 0,25° (unos 25 km) que tocan la zona de unos 10 km; esas peticiones no llevan coordenadas, solo qué cuadrículas se piden. Si esos ficheros no están o fallan, envía a OpenStreetMap (servidores Overpass) el centro del mapa, redondeado a 1 km, y un radio de unos 45 km (10 km para los aparcamientos). Al descargar una zona sin conexión, pide también los de esa zona. Lo que llega se guarda en el móvil durante 30 días.</li>
   <li><strong>Estaciones de esquí:</strong> al abrir la lista o activar su capa en el Mapa, la app pide a GitHub Pages la lista de estaciones, y después las pistas, los remontes y el relieve de la que abres. La lista se ordena por cercanía en el móvil, sin enviar tu posición. La Vista AR también pide la lista si hay montaña cerca y, para pintar las pistas, el fichero de las estaciones que están a menos de unos 10 km del sitio desde el que miras (como mucho tres). La capa «Pistas» se enciende sola si estás dentro de una estación en temporada, y puedes apagarla en «Capas»: apagada, no descarga ninguna. Si grabas una sesión de esquí, la estación se reconoce también en el móvil y solo se pide su fichero. GitHub puede saber así qué estaciones miras, cuáles tienes cerca o en cuál has esquiado, pero no tu posición exacta ni tu recorrido.</li>
-  <li><strong>Relieve y mapas:</strong> la app descarga las cuadrículas («teselas») de la zona donde estás o que estás mirando, lo que revela esa zona de forma aproximada (unos kilómetros).</li>
+  <li><strong>Relieve y mapas:</strong> la app descarga las cuadrículas («teselas») de la zona donde estás o que estás mirando, lo que revela esa zona de forma aproximada (unos kilómetros). Si estás en un grupo en vivo, también las de la zona donde está cada persona, para saber a qué altura dibujarla en la Vista AR.</li>
   </ul>
   Estas peticiones no llevan ningún dato que te identifique; solo, como cualquier conexión a internet, la dirección IP de tu móvil.</li>
 <li><strong>Mi posición para emergencias:</strong> muestra tus coordenadas en pantalla. Solo salen del móvil si pulsas «Compartir», y solo hacia la app que tú elijas.</li>
 </ul>
 
+<h2 id="grupo-en-vivo">Grupo en vivo (opcional, desde la versión 1.1.61)</h2>
+<p>Un grupo en vivo sirve para que varias personas vean en el mapa dónde está cada una. Solo funciona si creas un grupo o aceptas unirte a uno, y la app te lo pregunta siempre antes de empezar.</p>
+<ul>
+<li><strong>Qué se envía:</strong> el nombre que escribes (puede ser un apodo) y tu posición: coordenadas, altitud, precisión, velocidad y hace cuántos segundos se tomó. Más o menos una vez por minuto, también con la pantalla apagada. Mientras tanto, Android muestra una notificación fija.</li>
+<li><strong>Quién lo ve:</strong> todas las personas del grupo, y nadie más. No hay miembros ocultos. Quien tenga el enlace de invitación puede entrar en el grupo, así que envíalo solo a quien quieras que te vea.</li>
+<li><strong>Va cifrado de extremo a extremo.</strong> La clave va en el enlace de invitación y no llega a nuestro servidor, que reparte los datos sin poder leer ni los nombres ni las posiciones.</li>
+<li><strong>Qué guarda el servidor:</strong> de cada persona, solo su último envío cifrado, un identificador aleatorio y las horas (cuándo llegó y hasta cuándo aceptó compartir). No lleva un historial de por dónde has pasado.</li>
+<li><strong>Cuándo se borra:</strong> cuando sales, cuando te sacan, cuando se cierra el grupo o cuando llega la hora que aceptaste. Un grupo dura como mucho 3 días; se puede alargar, pero la app te pregunta si quieres seguir. Si sales sin cobertura, dejas de compartir en ese momento, y lo del servidor se borra al recuperar la conexión o, como tarde, al terminar el grupo.</li>
+<li><strong>Pausar:</strong> dejas de enviar tu posición y la última se borra del servidor. En el grupo se ve tu nombre y que estás en pausa.</li>
+<li><strong>Dónde está el servidor:</strong> es nuestro y está alojado en Cloudflare, que guarda estos datos en la Unión Europea. Cloudflare permite recuperar el contenido del servidor hasta 30 días atrás; de ahí solo saldrían datos cifrados, que no podemos leer sin el enlace del grupo.</li>
+<li><strong>En tu móvil</strong> se guardan el nombre que usas en los grupos y, mientras estás en uno, sus claves y la última posición conocida de cada persona, para verla si te quedas sin cobertura. Las claves y las posiciones se borran al salir.</li>
+<li><strong>Lo que ven los demás ya no depende de FarSights:</strong> alguien del grupo puede hacer una captura de pantalla.</li>
+</ul>
+
 <h2>Cámara y sensores</h2>
 <ul>
-<li>La cámara se usa solo en el modo cámara del horizonte, para superponer el paisaje. <strong>No se graban ni se guardan fotos ni vídeo.</strong></li>
+<li>La cámara se usa solo en el modo cámara del horizonte, para superponer el paisaje. <strong>No se graba vídeo ni se guardan fotos en tu galería.</strong> Al pulsar «Encajar con las montañas», la app hace una foto temporal, sin datos de ubicación, que se borra al volver a la cámara. Solo sale del móvil si pulsas «Compartir», hacia la app que tú elijas; esa copia se borra la próxima vez que compartas una foto. Las personas de tu grupo en vivo no salen en ella.</li>
 <li>La brújula y los sensores de movimiento se usan para saber hacia dónde apunta el móvil. Sus datos no salen del móvil.</li>
 </ul>
 
@@ -59,10 +73,10 @@
 <table>
 <thead><tr><th>Permiso</th><th>Para qué</th></tr></thead>
 <tbody>
-<tr><td>Ubicación (precisa y aproximada)</td><td>Distancia y dirección a tus lugares, horizonte desde donde estás, guía y grabación</td></tr>
-<tr><td>Servicio en primer plano de ubicación (Android)</td><td>Seguir grabando o guiando con la pantalla apagada, solo durante una sesión que tú inicias</td></tr>
-<tr><td>Notificaciones (Android 13 o posterior)</td><td>La notificación fija de esa sesión. Si lo deniegas, la sesión funciona igual</td></tr>
-<tr><td>Cámara</td><td>Modo cámara del horizonte, sin grabar ni guardar imágenes</td></tr>
+<tr><td>Ubicación (precisa y aproximada)</td><td>Distancia y dirección a tus lugares, horizonte desde donde estás, guía, grabación y, si estás en uno, el grupo en vivo</td></tr>
+<tr><td>Servicio en primer plano de ubicación (Android)</td><td>Seguir grabando, guiando o compartiendo tu posición con tu grupo con la pantalla apagada, solo mientras dura lo que tú has iniciado</td></tr>
+<tr><td>Notificaciones (Android 13 o posterior)</td><td>La notificación fija de esa sesión o del grupo. Si lo deniegas, funcionan igual</td></tr>
+<tr><td>Cámara</td><td>Modo cámara del horizonte, sin grabar vídeo ni guardar fotos en tu galería</td></tr>
 </tbody>
 </table>
 <p>La app no pide acceso a tus fotos, archivos, contactos ni micrófono. FarSights no envía notificaciones push ni publicidad.</p>
@@ -76,7 +90,7 @@
 <h2>Informes de errores (Sentry)</h2>
 <ul>
 <li>Si la app falla, envía un informe del error a Sentry (Functional Software, Inc.), alojado en la Unión Europea, para poder arreglarlo.</li>
-<li>El informe incluye el error, la pantalla en la que ocurrió, el modelo del móvil y las versiones del sistema y de la app. <strong>Antes de enviarlo, la app elimina coordenadas, rutas de ficheros y otros datos personales.</strong> No incluye tus lugares ni tus tracks.</li>
+<li>El informe incluye el error, la pantalla en la que ocurrió, el modelo del móvil y las versiones del sistema y de la app. <strong>Antes de enviarlo, la app elimina coordenadas, rutas de ficheros y otros datos personales.</strong> No incluye tus lugares ni tus tracks. Tampoco nombres, posiciones ni enlaces de los grupos en vivo.</li>
 <li>También se envía un informe si, durante una ruta, el móvil deja de entregar posiciones a la app: cuánto duró, cuántas llegaron tarde y cuántas se descartaron. Nunca dónde estabas.</li>
 <li>Sentry recibe la dirección IP de la conexión, como cualquier servidor. FarSights no la usa para identificarte.</li>
 </ul>
@@ -85,7 +99,7 @@
 <ul>
 <li><strong>Solo si lo aceptas</strong> en el aviso que aparece la primera vez que abres la app. Puedes cambiarlo cuando quieras en el menú → «Estadísticas de uso».</li>
 <li>Se envían eventos anónimos: pantallas abiertas, funciones usadas (por ejemplo «track importado» o «zona descargada») y apertura y cierre de la app. Llevan un identificador aleatorio de la instalación, el fabricante y el modelo del móvil, las versiones del sistema y de la app, el idioma y la zona horaria.</li>
-<li><strong>No incluyen tu ubicación ni los nombres de tus lugares.</strong> No se crea ningún perfil de persona ni se graban sesiones o pantallas. La app pide a PostHog que no use tu IP para deducir dónde estás.</li>
+<li><strong>No incluyen tu ubicación ni los nombres de tus lugares.</strong> De los grupos en vivo solo se cuenta el uso; por ejemplo, que se ha creado uno, cuánto dura, que alguien ha entrado, pausado o salido y, al cerrarlo, cuántas personas había. Nunca nombres, posiciones ni el enlace. No se crea ningún perfil de persona ni se graban sesiones o pantallas. La app pide a PostHog que no use tu IP para deducir dónde estás.</li>
 <li>Los recibe PostHog, Inc. en sus servidores de <strong>Estados Unidos</strong>. Es una transferencia internacional fuera del Espacio Económico Europeo, amparada en las cláusulas contractuales tipo de la Comisión Europea incluidas en el acuerdo de tratamiento de datos de PostHog.</li>
 </ul>
 
@@ -111,6 +125,7 @@
 <tr><td>GitHub Pages, estaciones de esquí (desde la versión 1.1.59)</td><td>La lista de estaciones (también al abrir la Vista AR con montaña cerca) y, de la que abres, de aquella en la que grabaste una sesión de esquí o de las que están a menos de unos 10 km al ver sus pistas en la Vista AR (como mucho tres), sus pistas, remontes y relieve; también las imágenes de las estaciones que vas viendo en la lista y de la que tocas en el Mapa</td><td>Qué estación abres, en cuál esquiaste o cuáles tienes cerca al ver sus pistas en la Vista AR, y de cuáles pides la imagen (con la lista ordenada por cercanía, primero las más próximas a ti); nunca tu posición ni tu recorrido</td></tr>
 <tr><td>Ferrocarrils de la Generalitat de Catalunya (<code>dadesobertes.fgc.cat</code>; desde la versión 1.1.59)</td><td>Si están abiertas las seis estaciones de esquí que gestiona, y su nieve</td><td>Solo que se consulta: siempre se piden las seis a la vez, sin decir cuál miras</td></tr>
 <tr><td>OpenStreetMap, Nominatim</td><td>Buscar cumbres por nombre</td><td>El texto que buscas y la zona del mapa, solo al pulsar «Buscar en OpenStreetMap»</td></tr>
+<tr><td>Cloudflare (Cloudflare, Inc.), que aloja nuestro servidor de grupos (desde la versión 1.1.61)</td><td>Repartir las posiciones entre las personas de un grupo en vivo, y la página que se abre con el enlace de invitación. Solo si usas un grupo</td><td>Datos cifrados que ni Cloudflare ni nosotros podemos leer, identificadores aleatorios, horas y la dirección IP, que nuestro servidor usa solo para frenar abusos y no guarda. Los datos del grupo se guardan en la Unión Europea; los identificadores y los datos técnicos de la conexión pueden pasar por servidores de fuera, amparados en las cláusulas contractuales tipo y en el Marco de Privacidad de Datos UE-EE. UU.</td></tr>
 </tbody>
 </table>
 <p><strong>Terrenos de caza (opcional, apagado por defecto).</strong> Si activas la capa «Terrenos de caza» en el Mapa, la app pide las imágenes de los cotos de la zona que estás viendo a los servidores públicos de las comunidades autónomas que hay en esa zona (a veces también a las vecinas): Junta de Andalucía, Gobierno de Aragón, Principado de Asturias, Junta de Castilla y León, Generalitat de Catalunya, Comunidad de Madrid, Generalitat Valenciana, Junta de Extremadura, Gobierno de Navarra, Gobierno de La Rioja y Diputación Foral de Álava. Al tocar un punto del mapa con la capa activa, la app envía las coordenadas de ese punto al servidor de esa comunidad para saber qué coto hay allí; si el punto está cerca de una frontera autonómica, puede enviarse a los servidores de las dos comunidades. Si activas el «Aviso de cotos de caza» en los ajustes de una salida, al empezar a grabar o seguir una ruta la app pide a esos mismos servidores los límites de los cotos de un círculo de unos 15 km alrededor de tu posición (y otra vez si sales de ese círculo); con ellos comprueba en el móvil, sin enviar nada más, si estás dentro de un coto. Al descargar una zona con la casilla «Cotos de caza», la app pide las imágenes y los límites de los cotos de esa zona. No se envía ningún otro dato tuyo, salvo la dirección IP y, en la descarga de imágenes y en el servicio de Cataluña, el identificador de la app («FarSights/1.0»).</p>
@@ -118,16 +133,18 @@
 <h2>Base legal y conservación</h2>
 <ul>
 <li><strong>Funciones de la app y servicios externos:</strong> son necesarios para darte lo que pides (mapas, relieve, cumbres).</li>
+<li><strong>Grupo en vivo:</strong> es necesario para darte lo que pides al crear un grupo o unirte. Puedes dejarlo en cualquier momento. Los datos se borran al salir o al terminar el grupo; Cloudflare puede conservar copias cifradas hasta 30 días más.</li>
 <li><strong>Informes de errores:</strong> interés legítimo en que la app funcione sin fallos. Son anónimos y se borran automáticamente cuando vence el plazo de conservación de Sentry.</li>
 <li><strong>Estadísticas de uso:</strong> tu consentimiento, que puedes retirar en cualquier momento desde la app. Se borran automáticamente cuando vence el plazo de conservación de PostHog.</li>
 </ul>
 
 <h2>Tus derechos</h2>
-<p>Tus lugares, tracks y ajustes están solo en tu móvil: puedes borrarlos desde la app o desinstalándola. Para los informes de errores y las estadísticas puedes pedir acceso, borrado u oposición escribiendo a <a href="mailto:madelatosoftware@gmail.com">madelatosoftware@gmail.com</a>; como son anónimos, puede que necesitemos datos de tu móvil (modelo y fecha aproximada) para encontrarlos. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
+<p>Tus lugares, tracks y ajustes están solo en tu móvil: puedes borrarlos desde la app o desinstalándola. Si estás en un grupo en vivo, tu nombre y tu última posición están además, cifrados, en nuestro servidor: se borran al salir del grupo. Para los informes de errores y las estadísticas puedes pedir acceso, borrado u oposición escribiendo a <a href="mailto:madelatosoftware@gmail.com">madelatosoftware@gmail.com</a>; como son anónimos, puede que necesitemos datos de tu móvil (modelo y fecha aproximada) para encontrarlos. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
 
 <h2 id="borrar-datos">Cómo borrar tus datos de FarSights</h2>
 <ul>
 <li><strong>Datos de tu móvil</strong> (lugares, categorías, tracks, grabaciones, zonas sin conexión y ajustes): bórralos desde la propia app, o desinstala FarSights para borrarlo todo. Si tenías activada la copia de seguridad de Android, bórrala en los ajustes de copia de seguridad de tu cuenta de Google.</li>
+<li><strong>Grupo en vivo:</strong> pulsa «Salir del grupo» y tu nombre y tu posición se borran del servidor. Si has perdido el móvil o has desinstalado la app, se borran solos a la hora que aceptaste, como mucho 3 días después. No podemos buscarlos por tu nombre, porque están cifrados.</li>
 <li><strong>Estadísticas de uso:</strong> desactívalas en la app (menú → «Estadísticas de uso») para que no se envíen más.</li>
 <li><strong>Informes de errores y estadísticas ya enviados:</strong> escribe a <a href="mailto:madelatosoftware@gmail.com?subject=FarSights%3A%20borrar%20mis%20datos">madelatosoftware@gmail.com</a> con el asunto «FarSights: borrar mis datos», indicando el modelo de tu móvil y la fecha aproximada en que usaste la app. Los localizaremos y borraremos en un plazo máximo de 30 días. Como son anónimos, sin esos datos puede que no sea posible encontrarlos; en cualquier caso, se borran solos al vencer el plazo de conservación de Sentry y PostHog.</li>
 </ul>
